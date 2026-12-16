@@ -204,6 +204,22 @@
         description: '滿版立體光影氣泡膜，支援單點捏破、手指滑動連爆與一鍵全爆，享受清脆療癒的空氣爆破聲！',
         tags: ['滑動連爆', '擬真音效'],
         theme: 'bubbles' // 專屬立體氣泡膜動態插畫
+      },
+      {
+        id: 'peel-film',
+        title: '完美撕除鋼化玻璃膜',
+        url: 'https://114114113.github.io/peel.film/',
+        description: '慢拉完整一張超療癒；稍微用力猛扯整張保護膜會瞬間四分五裂，讓你體驗一塊塊剝掉碎玻璃的爽感！',
+        tags: ['撕膜爽感', '四分五裂'],
+        theme: 'peel' // 專屬手機撕膜動態插畫
+      },
+      {
+        id: 'shaver',
+        title: '擬真刮鬍子模擬器',
+        url: 'https://114114113.github.io/shaver/',
+        description: '滑動震動電鬍刀刮除濃密鬍渣與刮鬍泡，聽著清脆切斷聲把下巴刮得閃閃發亮！',
+        tags: ['刮鬍泡模式', '清爽變身'],
+        theme: 'shaver' // 專屬電鬍刀與帥氣下巴動態插畫
       }
     ];
 
@@ -295,6 +311,57 @@
               <path d="M177 121 Q186 126 195 131 M193 118 Q186 126 179 134" stroke="#85A5C2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
               <!-- 爆破小星芒 -->
               <path d="M222 106 L228 102 M224 116 L231 118 M214 123 L218 129" stroke="#5FA3DE" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (theme === 'peel') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#E6F4F1] dark:bg-[#1B2B28]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="62" cy="142" r="38" fill="#CBE8E1" opacity="0.7"/>
+            <circle cx="262" cy="36" r="42" fill="#CBE8E1" opacity="0.7"/>
+            <!-- 手機外框 -->
+            <rect x="116" y="18" width="88" height="144" rx="16" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <rect x="122" y="24" width="76" height="132" rx="12" fill="#0F172A"/>
+            <!-- 尚未撕開的半透明玻璃膜與碎裂紋 -->
+            <path d="M122 24 L165 24 L198 72 L198 156 L122 156 Z" fill="#BAE6FD" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="1.4"/>
+            <path d="M142 92 L176 112 L152 138 M176 112 L198 104" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+            <!-- 掀起翻折的膜角與黃色「撕開」拉環 -->
+            <g class="svg-float">
+              <polygon points="165,24 198,72 156,64" fill="#F8FAFC" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
+              <g transform="translate(154, 62) rotate(35)">
+                <rect x="-14" y="-8" width="26" height="16" rx="5" fill="#FACC15" stroke="#EAB308" stroke-width="1.5"/>
+                <text x="-1" y="3" text-anchor="middle" fill="#713F12" font-size="7.5" font-weight="900">撕開</text>
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (theme === 'shaver') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#E8F1F8] dark:bg-[#1C2630]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="58" cy="40" r="40" fill="#D1E4F3" opacity="0.7"/>
+            <circle cx="264" cy="140" r="42" fill="#D1E4F3" opacity="0.7"/>
+            <!-- 帥氣下巴與鬍渣 -->
+            <path d="M112 36 C112 96, 132 134, 160 144 C188 134, 208 96, 208 36 Z" fill="#F7CBB3" stroke="#E0A588" stroke-width="2"/>
+            <path d="M148 76 Q160 83 172 76" stroke="#C87261" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <!-- 左側未刮鬍渣 -->
+            <g stroke="#1C1917" stroke-width="1.6" stroke-linecap="round">
+              <line x1="126" y1="88" x2="124" y2="96"/>
+              <line x1="134" y1="98" x2="132" y2="107"/>
+              <line x1="142" y1="110" x2="141" y2="119"/>
+              <line x1="130" y1="114" x2="129" y2="122"/>
+              <line x1="148" y1="124" x2="148" y2="132"/>
+            </g>
+            <!-- 右側刮乾淨閃亮星芒 -->
+            <path d="M184 96 L186 102 L192 104 L186 106 L184 112 L182 106 L176 104 L182 102 Z" fill="#FFFFFF"/>
+            <!-- 向量電鬍刀 -->
+            <g class="svg-float" transform="translate(206, 94) rotate(-24)">
+              <rect x="-22" y="-10" width="44" height="12" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+              <path d="M-14 2 L14 2 L11 54 Q0 59 -11 54 Z" fill="#1E293B"/>
+              <circle cx="0" cy="22" r="3.5" fill="#0EA5E9"/>
             </g>
           </svg>
         `;
