@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數位紓壓遊樂場 — 個人向量療癒首頁</title>
+
+  <!-- Tailwind CSS CDN 與深色模式設定 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 自訂捲軸與微動畫 */
+    body {
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .svg-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    .portal-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .portal-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#333834] dark:bg-[#161917] dark:text-[#EAECEB] min-h-screen flex flex-col selection:bg-[#6B9E88]/25">
+
+  <!-- 背景柔和幾何光暈裝飾 -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#DCECE4]/60 dark:bg-[#23332B]/40 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-[#F6E2DA]/60 dark:bg-[#362621]/35 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-[#E6E3F5]/50 dark:bg-[#262436]/35 blur-3xl"></div>
+  </div>
+
+  <!-- 頂部極簡導覽列 -->
+  <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#6B9E88] to-[#52826D] text-white flex items-center justify-center shadow-md shadow-[#6B9E88]/20">
+        <!-- 純向量治癒微笑方塊圖示 -->
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <path d="M8.5 10.5h.01"></path>
+          <path d="M15.5 10.5h.01"></path>
+          <path d="M9 14.5c1.2 1.3 4.8 1.3 6 0"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-lg sm:text-xl font-black tracking-tight text-[#2A2F2B] dark:text-white">數位紓壓遊樂場</h1>
+        <p class="text-xs font-medium text-[#7A837D] dark:text-[#98A19B]">Vector Stress-Relief Playground</p>
+      </div>
+    </div>
+
+    <!-- 右側工具按鈕列 -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- 日間奶油 / 夜間護眼切換 -->
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="切換深淺色主題" class="w-10 h-10 rounded-2xl bg-white/90 dark:bg-[#232825] border border-[#E5E0D8] dark:border-[#323834] flex items-center justify-center text-lg shadow-sm hover:scale-105 transition">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 療癒歡迎看板 (Hero Banner) -->
+    <section class="relative overflow-hidden rounded-[28px] bg-white/85 dark:bg-[#202522]/90 backdrop-blur-md border border-[#EAE5DC] dark:border-[#2F3532] p-6 sm:p-8 mb-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF5F1] dark:bg-[#24342C] text-[#4E806A] dark:text-[#88BFA7] text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-[#6B9E88] animate-pulse"></span>
+            <span id="greeting-badge">你好呀，歡迎來到紓壓小站</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-[#252A26] dark:text-white leading-snug">
+            挑一個純向量小世界，把煩惱通通清乾淨 ✨
+          </h2>
+          <p id="healing-quote" class="text-sm sm:text-base text-[#6A736D] dark:text-[#A1AAA4] leading-relaxed">
+            「把緊繃的心情像衛生紙一樣拉長、撕掉，深呼吸一下吧。」
+          </p>
+        </div>
+
+        <!-- 作品總數統計膠囊 -->
+        <div class="shrink-0 flex items-center gap-4 bg-[#FAF8F5] dark:bg-[#191D1B] border border-[#EAE5DC] dark:border-[#2E3430] px-5 py-4 rounded-2xl">
+          <div class="text-center">
+            <div id="project-count-badge" class="text-2xl sm:text-3xl font-black text-[#6B9E88]">2</div>
+            <div class="text-xs font-bold text-[#7A837D] dark:text-[#969F99]">款療癒作品</div>
+          </div>
+          <div class="h-8 w-px bg-[#E5E0D8] dark:bg-[#2F3532]"></div>
+          <div class="text-xs text-[#6A736D] dark:text-[#9CA59F] leading-relaxed">
+            點擊卡片可直接在<br /><strong class="text-[#333834] dark:text-white">站內大視窗遊玩</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊標題 -->
+    <div class="flex items-center justify-between mb-4 px-1">
+      <h3 class="text-base sm:text-lg font-black text-[#333834] dark:text-white flex items-center gap-2">
+        <span>🌿</span>
+        <span>我的向量紓壓收藏</span>
+      </h3>
+      <span class="text-xs font-medium text-[#858E88]">點擊卡片立即進入體驗</span>
+    </div>
+
+    <!-- ==================== Bento Grid 作品入口網格 ==================== -->
+    <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 由 JavaScript 根據 DEFAULT_PROJECTS 陣列動態渲染卡片，並在最後附上「待開發」預留卡片 -->
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-[#8A938D] dark:text-[#78817B]">
+    <p>純向量互動療癒空間 · Made with ❤️ for Stress Relief</p>
+  </footer>
+
+  <!-- ==================== 站內網頁預覽大視窗 (Iframe Modal) ==================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-5">
+    <div class="bg-white dark:bg-[#1E2320] w-full h-full max-w-6xl rounded-3xl shadow-2xl border border-[#E5E0D8] dark:border-[#323834] flex flex-col overflow-hidden">
+      <!-- 頂部控制列 -->
+      <div class="px-4 py-3 bg-[#FAF8F5] dark:bg-[#242926] border-b border-[#E5E0D8] dark:border-[#323834] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="closePreviewModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#2F3532] hover:bg-[#6B9E88] hover:text-white text-xs sm:text-sm font-bold text-[#333834] dark:text-white border border-[#E5E0D8] dark:border-[#3E4541] transition shadow-sm shrink-0">
+            <span>←</span>
+            <span>返回首頁</span>
+          </button>
+          <div class="truncate">
+            <h4 id="modal-project-title" class="text-sm sm:text-base font-black text-[#2A2F2B] dark:text-white truncate">作品標題</h4>
+            <p id="modal-project-url" class="text-[11px] text-[#7A837D] truncate">https://...</p>
+          </div>
+        </div>
+
+        <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6B9E88] hover:bg-[#578873] text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+          <span>新分頁全螢幕</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Iframe 載入區 -->
+      <div class="relative flex-1 w-full bg-[#FAF8F5] dark:bg-[#161917]">
+        <div id="iframe-loader" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-bold text-[#7A837D] pointer-events-none">
+          <div class="w-8 h-8 border-4 border-[#6B9E88] border-t-transparent rounded-full animate-spin"></div>
+          <span>正在載入你的向量網頁...</span>
+        </div>
+        <iframe id="preview-iframe" src="about:blank" class="relative z-10 w-full h-full border-0" title="向量紓壓網頁預覽" onload="if(this.src !== 'about:blank') document.getElementById('iframe-loader').style.display='none'"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. 作品資料庫設定區（未來手動新增網頁，只需在此陣列多加一個物件即可！）
+       ========================================================================== */
+    const DEFAULT_PROJECTS = [
+      {
+        id: 'tissue-roll',
+        title: '扯不完的向量捲筒衛生紙',
+        url: 'https://114114113.github.io/tissue/',
+        description: '想拉幾公尺就拉幾公尺！體驗絲滑的純向量捲筒物理擺動，不用擔心浪費一滴紙漿的極致釋壓。',
+        tags: ['無限拉扯', '物理擺動'],
+        theme: 'tissue' // 專屬捲筒衛生紙動態插畫
+      },
+      {
+        id: 'acne-popper',
+        title: '療癒擠粉刺 / 痘痘模擬器',
+        url: 'https://114114113.github.io/acne/',
+        description: '專治手癢與強迫症！細膩的向量毛孔視覺回饋，享受一顆顆精準清除、瞬間清空的暢快感。',
+        tags: ['強迫症救星', '瞬間釋壓'],
+        theme: 'acne' // 專屬 Q 版毛孔泡泡動態插畫
+      },
+      {
+        id: 'bubble-wrap',
+        title: '無限擬真泡泡紙',
+        url: 'https://114114113.github.io/bubbles/',
+        description: '滿版立體光影氣泡膜，支援單點捏破、手指滑動連爆與一鍵全爆，享受清脆療癒的空氣爆破聲！',
+        tags: ['滑動連爆', '擬真音效'],
+        theme: 'bubbles' // 專屬立體氣泡膜動態插畫
+      }
+    ];
+
+    /* ==========================================================================
+       2. 療癒語錄與時段問候
+       ========================================================================== */
+    const HEALING_QUOTES = [
+      '「把緊繃的心情像衛生紙一樣拉長、撕掉，深呼吸一下吧。」',
+      '「在純向量的幾何世界裡，沒有任何壓力是不能被點破的。」',
+      '「今天辛苦了！挑一個喜歡的小互動，放空三分鐘吧。」',
+      '「所有煩惱都只是暫時的像素，滑一滑就會消散。」'
+    ];
+
+    function initGreeting() {
+      const hour = new Date().getHours();
+      let greeting = '你好呀，歡迎來到紓壓小站';
+      if (hour >= 5 && hour < 12) greeting = '早安！用一場小互動開啟清爽的一天 ☀️';
+      else if (hour >= 12 && hour < 18) greeting = '午安！工作讀書累了嗎？進來喘口氣吧 🍵';
+      else greeting = '晚安！把整天的疲憊留在這裡再好好休息 🌙';
+
+      const greetingEl = document.getElementById('greeting-badge');
+      const quoteEl = document.getElementById('healing-quote');
+      if (greetingEl) greetingEl.textContent = greeting;
+      if (quoteEl) {
+        quoteEl.textContent = HEALING_QUOTES[Math.floor(Math.random() * HEALING_QUOTES.length)];
+      }
+    }
+
+    /* ==========================================================================
+       3. 純向量 SVG 動態縮圖生成器（無外部圖片依賴）
+       ========================================================================== */
+    function getIllustrationSVG(theme) {
+      if (theme === 'tissue') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#EDF5F1] dark:bg-[#1E2B25]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="270" cy="35" r="45" fill="#DCECE4" opacity="0.6"/>
+            <circle cx="50" cy="145" r="35" fill="#DCECE4" opacity="0.6"/>
+            <!-- 捲筒支架 -->
+            <rect x="75" y="42" width="170" height="10" rx="5" fill="#B5C4BC"/>
+            <!-- 捲筒本體 -->
+            <rect x="105" y="24" width="110" height="52" rx="14" fill="#FFFFFF" stroke="#D8E2DC" stroke-width="2.5"/>
+            <ellipse cx="215" cy="50" rx="12" ry="26" fill="#F2F6F4" stroke="#D8E2DC" stroke-width="2.5"/>
+            <ellipse cx="215" cy="50" rx="5" ry="11" fill="#C4B5A2"/>
+            <!-- 垂下的衛生紙（帶漂浮動畫） -->
+            <g class="svg-float">
+              <path d="M112 68 L204 68 L210 155 Q160 163 106 155 Z" fill="#FFFFFF" stroke="#D8E2DC" stroke-width="2"/>
+              <line x1="110" y1="108" x2="206" y2="108" stroke="#B8C9C0" stroke-width="2" stroke-dasharray="6 5"/>
+              <line x1="108" y1="138" x2="208" y2="138" stroke="#B8C9C0" stroke-width="2" stroke-dasharray="6 5"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (theme === 'acne') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#FDF0EC] dark:bg-[#2E211E]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="40" r="42" fill="#F9DFD7" opacity="0.65"/>
+            <circle cx="265" cy="140" r="38" fill="#F9DFD7" opacity="0.65"/>
+            <!-- 療癒泡泡與毛孔 -->
+            <g class="svg-float">
+              <circle cx="115" cy="95" r="28" fill="#F5B8A8" stroke="#E59885" stroke-width="2.5"/>
+              <circle cx="115" cy="95" r="9" fill="#FFF6D6"/>
+              <circle cx="195" cy="75" r="22" fill="#F7C5B8" stroke="#E59885" stroke-width="2.5"/>
+              <circle cx="195" cy="75" r="7" fill="#FFF6D6"/>
+              <circle cx="170" cy="130" r="16" fill="#F5B8A8" stroke="#E59885" stroke-width="2"/>
+              <circle cx="170" cy="130" r="5" fill="#FFF6D6"/>
+              <!-- 閃亮治癒星芒 -->
+              <path d="M235 45 L238 53 L246 56 L238 59 L235 67 L232 59 L224 56 L232 53 Z" fill="#F29E88"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (theme === 'bubbles') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#EBF3FA] dark:bg-[#1D2833]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="55" cy="38" r="40" fill="#D5E6F5" opacity="0.7"/>
+            <circle cx="265" cy="145" r="44" fill="#D5E6F5" opacity="0.7"/>
+            <g class="svg-float">
+              <!-- 左側大立體氣泡 -->
+              <circle cx="118" cy="92" r="30" fill="#FFFFFF" fill-opacity="0.75" stroke="#9EC0DE" stroke-width="2.5"/>
+              <ellipse cx="107" cy="80" rx="9" ry="4.5" transform="rotate(-35 107 80)" fill="#FFFFFF"/>
+              <circle cx="99" cy="91" r="2.5" fill="#FFFFFF"/>
+              <!-- 右上中立體氣泡 -->
+              <circle cx="188" cy="68" r="23" fill="#FFFFFF" fill-opacity="0.75" stroke="#9EC0DE" stroke-width="2.5"/>
+              <ellipse cx="180" cy="59" rx="7" ry="3.5" transform="rotate(-35 180 59)" fill="#FFFFFF"/>
+              <!-- 右下已捏破皺褶氣泡 -->
+              <circle cx="186" cy="126" r="20" fill="#C9D9E8" fill-opacity="0.45" stroke="#9EC0DE" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <path d="M177 121 Q186 126 195 131 M193 118 Q186 126 179 134" stroke="#85A5C2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <!-- 爆破小星芒 -->
+              <path d="M222 106 L228 102 M224 116 L231 118 M214 123 L218 129" stroke="#5FA3DE" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 320 180" class="w-full h-full bg-[#F3F0FA] dark:bg-[#24212E]" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="160" cy="90" r="46" fill="#DDD6F3" class="svg-float"/>
+          <circle cx="160" cy="90" r="24" fill="#FFFFFF" opacity="0.85"/>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       4. 渲染 Bento Grid 卡片
+       ========================================================================== */
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      document.getElementById('project-count-badge').textContent = DEFAULT_PROJECTS.length;
+
+      const cardsHTML = DEFAULT_PROJECTS.map((proj) => {
+        const tagsHTML = (proj.tags || [])
+          .map(tag => `<span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-[#F4F1EA] dark:bg-[#2A302D] text-[#5C6660] dark:text-[#BCC5BF]">#${escapeHTML(tag)}</span>`)
+          .join('');
+
+        return `
+          <article onclick="openPreviewModal('${proj.id}')" class="portal-card group cursor-pointer bg-white dark:bg-[#202522] border border-[#EAE5DC] dark:border-[#303633] hover:border-[#6B9E88] dark:hover:border-[#6B9E88] rounded-[28px] p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-[#333834]/5">
+            <div>
+              <!-- 插畫預覽框與右上角直接開啟新分頁按鈕 -->
+              <div class="relative w-full h-40 rounded-2xl overflow-hidden mb-4">
+                ${getIllustrationSVG(proj.theme)}
+                <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                  <a href="${escapeHTML(proj.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="直接在新分頁開啟" class="w-8 h-8 rounded-xl bg-white/90 dark:bg-[#232825]/90 backdrop-blur-sm border border-[#E5E0D8] dark:border-[#343B37] text-xs font-black text-[#4F5852] dark:text-[#D5DBD7] hover:bg-[#6B9E88] hover:text-white hover:border-[#6B9E88] flex items-center justify-center transition shadow-sm">
+                    ↗
+                  </a>
+                </div>
+              </div>
+
+              <!-- 標籤列 -->
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                ${tagsHTML}
+              </div>
+
+              <!-- 標題與簡介 -->
+              <h4 class="text-lg sm:text-xl font-black text-[#2A2F2B] dark:text-white group-hover:text-[#578B74] dark:group-hover:text-[#88BFA7] transition-colors mb-1.5">
+                ${escapeHTML(proj.title)}
+              </h4>
+              <p class="text-xs sm:text-sm text-[#6C756F] dark:text-[#9FA8A2] leading-relaxed line-clamp-2">
+                ${escapeHTML(proj.description)}
+              </p>
+            </div>
+
+            <!-- 底部操作列 -->
+            <div class="mt-5 pt-3.5 border-t border-[#F2EFE9] dark:border-[#2B312E] flex items-center justify-between">
+              <span class="text-[11px] font-mono text-[#949D97] truncate max-w-[160px]">${escapeHTML(proj.url.replace(/^https?:\/\//, ''))}</span>
+              <span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#6B9E88]/12 dark:bg-[#6B9E88]/20 text-[#4E806A] dark:text-[#8EC7AE] group-hover:bg-[#6B9E88] group-hover:text-white text-xs font-black transition-colors">
+                <span>立即體驗</span>
+                <span>↗</span>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 網格最後一張：不可點擊的「待開發」預留卡片
+      const comingSoonCardHTML = `
+        <div aria-disabled="true" class="min-h-[310px] rounded-[28px] border-2 border-dashed border-[#D8D2C7] dark:border-[#343B37] bg-white/45 dark:bg-[#1C201E]/45 p-6 flex flex-col items-center justify-center text-center gap-3 cursor-default select-none">
+          <div class="w-14 h-14 rounded-2xl bg-[#F0EDE6] dark:bg-[#262C29] text-[#8E9791] dark:text-[#7E8781] flex items-center justify-center text-2xl">
+            🛠️
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 mb-2 rounded-full text-[11px] font-bold bg-[#EDE9E0] dark:bg-[#272D2A] text-[#7D8680] dark:text-[#8B948E]">
+              Coming Soon
+            </span>
+            <h4 class="text-base sm:text-lg font-black text-[#5C655F] dark:text-[#A6B0AA]">待開發</h4>
+            <p class="text-xs text-[#8A938D] dark:text-[#7C857F] mt-1 max-w-[200px] leading-relaxed">
+              更多向量療癒小品構思中，敬請期待 ✨
+            </p>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = cardsHTML + comingSoonCardHTML;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* ==========================================================================
+       5. 站內 Iframe 預覽 Modal 控制
+       ========================================================================== */
+    function openPreviewModal(projectId) {
+      const proj = DEFAULT_PROJECTS.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const modal = document.getElementById('preview-modal');
+      const iframe = document.getElementById('preview-iframe');
+      const loader = document.getElementById('iframe-loader');
+
+      document.getElementById('modal-project-title').textContent = proj.title;
+      document.getElementById('modal-project-url').textContent = proj.url;
+      document.getElementById('modal-external-link').href = proj.url;
+
+      loader.style.display = 'flex';
+      iframe.src = proj.url;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      const iframe = document.getElementById('preview-iframe');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      iframe.src = 'about:blank'; // 卸載 iframe 釋放記憶體與音效
+      document.body.style.overflow = '';
+    }
+
+    /* ==========================================================================
+       6. 日間奶油 / 夜間護眼深色模式切換
+       ========================================================================== */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-toggle').textContent = isDark ? '☀️' : '🌙';
+      try {
+        localStorage.setItem('vector_portal_theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
+    }
+
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem('vector_portal_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('theme-toggle').textContent = '☀️';
+        }
+      } catch (_) {}
+    }
+
+    // 支援 ESC 鍵快速關閉預覽視窗
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePreviewModal();
+      }
+    });
+
+    // 初始化頁面
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initGreeting();
+      renderProjects();
+    });
+  </script>
+</body>
+</html>
