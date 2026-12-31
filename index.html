@@ -111,7 +111,7 @@
         <!-- 作品總數統計膠囊 -->
         <div class="shrink-0 flex items-center gap-4 bg-[#FAF8F5] dark:bg-[#191D1B] border border-[#EAE5DC] dark:border-[#2E3430] px-5 py-4 rounded-2xl">
           <div class="text-center">
-            <div id="project-count-badge" class="text-2xl sm:text-3xl font-black text-[#6B9E88]">2</div>
+            <div id="project-count-badge" class="text-2xl sm:text-3xl font-black text-[#6B9E88]">7</div>
             <div class="text-xs font-bold text-[#7A837D] dark:text-[#969F99]">款療癒作品</div>
           </div>
           <div class="h-8 w-px bg-[#E5E0D8] dark:bg-[#2F3532]"></div>
@@ -187,7 +187,7 @@
         url: 'https://114114113.github.io/tissue/',
         description: '想拉幾公尺就拉幾公尺！體驗絲滑的純向量捲筒物理擺動，不用擔心浪費一滴紙漿的極致釋壓。',
         tags: ['無限拉扯', '物理擺動'],
-        theme: 'tissue' // 專屬捲筒衛生紙動態插畫
+        theme: 'tissue'
       },
       {
         id: 'acne-popper',
@@ -195,7 +195,7 @@
         url: 'https://114114113.github.io/acne/',
         description: '專治手癢與強迫症！細膩的向量毛孔視覺回饋，享受一顆顆精準清除、瞬間清空的暢快感。',
         tags: ['強迫症救星', '瞬間釋壓'],
-        theme: 'acne' // 專屬 Q 版毛孔泡泡動態插畫
+        theme: 'acne'
       },
       {
         id: 'bubble-wrap',
@@ -203,7 +203,7 @@
         url: 'https://114114113.github.io/bubbles/',
         description: '滿版立體光影氣泡膜，支援單點捏破、手指滑動連爆與一鍵全爆，享受清脆療癒的空氣爆破聲！',
         tags: ['滑動連爆', '擬真音效'],
-        theme: 'bubbles' // 專屬立體氣泡膜動態插畫
+        theme: 'bubbles'
       },
       {
         id: 'peel-film',
@@ -211,7 +211,7 @@
         url: 'https://114114113.github.io/peel.film/',
         description: '慢拉完整一張超療癒；稍微用力猛扯整張保護膜會瞬間四分五裂，讓你體驗一塊塊剝掉碎玻璃的爽感！',
         tags: ['撕膜爽感', '四分五裂'],
-        theme: 'peel' // 專屬手機撕膜動態插畫
+        theme: 'peel'
       },
       {
         id: 'shaver',
@@ -219,7 +219,23 @@
         url: 'https://114114113.github.io/shaver/',
         description: '滑動震動電鬍刀刮除濃密鬍渣與刮鬍泡，聽著清脆切斷聲把下巴刮得閃閃發亮！',
         tags: ['刮鬍泡模式', '清爽變身'],
-        theme: 'shaver' // 專屬電鬍刀與帥氣下巴動態插畫
+        theme: 'shaver'
+      },
+      {
+        id: 'crunch-step',
+        title: '踩枯葉＆碎冰塊踩踏器',
+        url: 'https://114114113.github.io/crunch/',
+        description: '一鍵切換秋日金黃枯葉與結霜薄冰水窪，滑過地面就會發出超療癒的「喀滋、喀啦」碎裂聲與碎片飛散！',
+        tags: ['ASMR碎裂', '雙場景切換'],
+        theme: 'crunch'
+      },
+      {
+        id: 'powerwash',
+        title: '高壓水槍沖洗污垢',
+        url: 'https://114114113.github.io/powerwash/',
+        description: '第一人稱視角握持高壓水槍，伴隨強力水聲把復古花磚、波斯地毯與戶外木棧板沖得閃閃發亮！',
+        tags: ['第一人稱', '清潔對比'],
+        theme: 'powerwash'
       }
     ];
 
@@ -257,13 +273,10 @@
           <svg viewBox="0 0 320 180" class="w-full h-full bg-[#EDF5F1] dark:bg-[#1E2B25]" xmlns="http://www.w3.org/2000/svg">
             <circle cx="270" cy="35" r="45" fill="#DCECE4" opacity="0.6"/>
             <circle cx="50" cy="145" r="35" fill="#DCECE4" opacity="0.6"/>
-            <!-- 捲筒支架 -->
             <rect x="75" y="42" width="170" height="10" rx="5" fill="#B5C4BC"/>
-            <!-- 捲筒本體 -->
             <rect x="105" y="24" width="110" height="52" rx="14" fill="#FFFFFF" stroke="#D8E2DC" stroke-width="2.5"/>
             <ellipse cx="215" cy="50" rx="12" ry="26" fill="#F2F6F4" stroke="#D8E2DC" stroke-width="2.5"/>
             <ellipse cx="215" cy="50" rx="5" ry="11" fill="#C4B5A2"/>
-            <!-- 垂下的衛生紙（帶漂浮動畫） -->
             <g class="svg-float">
               <path d="M112 68 L204 68 L210 155 Q160 163 106 155 Z" fill="#FFFFFF" stroke="#D8E2DC" stroke-width="2"/>
               <line x1="110" y1="108" x2="206" y2="108" stroke="#B8C9C0" stroke-width="2" stroke-dasharray="6 5"/>
@@ -278,7 +291,6 @@
           <svg viewBox="0 0 320 180" class="w-full h-full bg-[#FDF0EC] dark:bg-[#2E211E]" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="40" r="42" fill="#F9DFD7" opacity="0.65"/>
             <circle cx="265" cy="140" r="38" fill="#F9DFD7" opacity="0.65"/>
-            <!-- 療癒泡泡與毛孔 -->
             <g class="svg-float">
               <circle cx="115" cy="95" r="28" fill="#F5B8A8" stroke="#E59885" stroke-width="2.5"/>
               <circle cx="115" cy="95" r="9" fill="#FFF6D6"/>
@@ -286,7 +298,6 @@
               <circle cx="195" cy="75" r="7" fill="#FFF6D6"/>
               <circle cx="170" cy="130" r="16" fill="#F5B8A8" stroke="#E59885" stroke-width="2"/>
               <circle cx="170" cy="130" r="5" fill="#FFF6D6"/>
-              <!-- 閃亮治癒星芒 -->
               <path d="M235 45 L238 53 L246 56 L238 59 L235 67 L232 59 L224 56 L232 53 Z" fill="#F29E88"/>
             </g>
           </svg>
@@ -299,17 +310,13 @@
             <circle cx="55" cy="38" r="40" fill="#D5E6F5" opacity="0.7"/>
             <circle cx="265" cy="145" r="44" fill="#D5E6F5" opacity="0.7"/>
             <g class="svg-float">
-              <!-- 左側大立體氣泡 -->
               <circle cx="118" cy="92" r="30" fill="#FFFFFF" fill-opacity="0.75" stroke="#9EC0DE" stroke-width="2.5"/>
               <ellipse cx="107" cy="80" rx="9" ry="4.5" transform="rotate(-35 107 80)" fill="#FFFFFF"/>
               <circle cx="99" cy="91" r="2.5" fill="#FFFFFF"/>
-              <!-- 右上中立體氣泡 -->
               <circle cx="188" cy="68" r="23" fill="#FFFFFF" fill-opacity="0.75" stroke="#9EC0DE" stroke-width="2.5"/>
               <ellipse cx="180" cy="59" rx="7" ry="3.5" transform="rotate(-35 180 59)" fill="#FFFFFF"/>
-              <!-- 右下已捏破皺褶氣泡 -->
               <circle cx="186" cy="126" r="20" fill="#C9D9E8" fill-opacity="0.45" stroke="#9EC0DE" stroke-width="1.8" stroke-dasharray="4 3"/>
               <path d="M177 121 Q186 126 195 131 M193 118 Q186 126 179 134" stroke="#85A5C2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-              <!-- 爆破小星芒 -->
               <path d="M222 106 L228 102 M224 116 L231 118 M214 123 L218 129" stroke="#5FA3DE" stroke-width="2" stroke-linecap="round"/>
             </g>
           </svg>
@@ -321,13 +328,10 @@
           <svg viewBox="0 0 320 180" class="w-full h-full bg-[#E6F4F1] dark:bg-[#1B2B28]" xmlns="http://www.w3.org/2000/svg">
             <circle cx="62" cy="142" r="38" fill="#CBE8E1" opacity="0.7"/>
             <circle cx="262" cy="36" r="42" fill="#CBE8E1" opacity="0.7"/>
-            <!-- 手機外框 -->
             <rect x="116" y="18" width="88" height="144" rx="16" fill="#1E293B" stroke="#475569" stroke-width="2"/>
             <rect x="122" y="24" width="76" height="132" rx="12" fill="#0F172A"/>
-            <!-- 尚未撕開的半透明玻璃膜與碎裂紋 -->
             <path d="M122 24 L165 24 L198 72 L198 156 L122 156 Z" fill="#BAE6FD" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="1.4"/>
             <path d="M142 92 L176 112 L152 138 M176 112 L198 104" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
-            <!-- 掀起翻折的膜角與黃色「撕開」拉環 -->
             <g class="svg-float">
               <polygon points="165,24 198,72 156,64" fill="#F8FAFC" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.5"/>
               <g transform="translate(154, 62) rotate(35)">
@@ -344,10 +348,8 @@
           <svg viewBox="0 0 320 180" class="w-full h-full bg-[#E8F1F8] dark:bg-[#1C2630]" xmlns="http://www.w3.org/2000/svg">
             <circle cx="58" cy="40" r="40" fill="#D1E4F3" opacity="0.7"/>
             <circle cx="264" cy="140" r="42" fill="#D1E4F3" opacity="0.7"/>
-            <!-- 帥氣下巴與鬍渣 -->
             <path d="M112 36 C112 96, 132 134, 160 144 C188 134, 208 96, 208 36 Z" fill="#F7CBB3" stroke="#E0A588" stroke-width="2"/>
             <path d="M148 76 Q160 83 172 76" stroke="#C87261" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-            <!-- 左側未刮鬍渣 -->
             <g stroke="#1C1917" stroke-width="1.6" stroke-linecap="round">
               <line x1="126" y1="88" x2="124" y2="96"/>
               <line x1="134" y1="98" x2="132" y2="107"/>
@@ -355,13 +357,61 @@
               <line x1="130" y1="114" x2="129" y2="122"/>
               <line x1="148" y1="124" x2="148" y2="132"/>
             </g>
-            <!-- 右側刮乾淨閃亮星芒 -->
             <path d="M184 96 L186 102 L192 104 L186 106 L184 112 L182 106 L176 104 L182 102 Z" fill="#FFFFFF"/>
-            <!-- 向量電鬍刀 -->
             <g class="svg-float" transform="translate(206, 94) rotate(-24)">
               <rect x="-22" y="-10" width="44" height="12" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
               <path d="M-14 2 L14 2 L11 54 Q0 59 -11 54 Z" fill="#1E293B"/>
               <circle cx="0" cy="22" r="3.5" fill="#0EA5E9"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (theme === 'crunch') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#F5EFE6] dark:bg-[#2B2620]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="62" cy="40" r="42" fill="#FDE68A" opacity="0.45"/>
+            <circle cx="258" cy="142" r="44" fill="#BAE6FD" opacity="0.55"/>
+            <g class="svg-float">
+              <!-- 秋日金黃枯葉 -->
+              <g transform="translate(115, 92) rotate(-28)">
+                <path d="M 0 -42 C 26 -18, 30 16, 0 42 C -30 16, -26 -18, 0 -42 Z" fill="#EA580C" stroke="#9A3412" stroke-width="2.2"/>
+                <path d="M 0 -32 L 0 48 M 0 -8 L 14 -18 M 0 -8 L -14 -18 M 0 14 L 16 4 M 0 14 L -16 4" stroke="#FEF3C7" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <!-- 結霜薄冰片 -->
+              <g transform="translate(208, 92) rotate(14)">
+                <polygon points="0,-38 32,-12 24,30 -26,28 -34,-14" fill="#E0F2FE" fill-opacity="0.82" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+                <line x1="-16" y1="-12" x2="12" y2="16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M -8 -28 L 2 -4 L 22 4" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.8"/>
+              </g>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (theme === 'powerwash') {
+        return `
+          <svg viewBox="0 0 320 180" class="w-full h-full bg-[#E3F2F6] dark:bg-[#1A292E]" xmlns="http://www.w3.org/2000/svg">
+            <!-- 底層幾何花磚 -->
+            <rect x="40" y="24" width="240" height="132" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <g fill="#2A9D8F" opacity="0.85">
+              <polygon points="90,46 112,68 90,90 68,68"/>
+              <polygon points="160,46 182,68 160,90 138,68"/>
+              <polygon points="230,46 252,68 230,90 208,68"/>
+              <polygon points="90,98 112,120 90,142 68,120"/>
+            </g>
+            <!-- 右半部尚未洗掉的青苔泥垢 -->
+            <path d="M 162 24 L 264 24 Q 280 24 280 40 L 280 140 Q 280 156 264 156 L 146 156 Q 168 118 148 86 Q 166 56 162 24 Z" fill="#5E6E49" fill-opacity="0.88"/>
+            <!-- 第一人稱水槍噴出強力水柱 -->
+            <g class="svg-float">
+              <polygon points="212,126 142,84 156,64 218,120" fill="#BAE6FD" fill-opacity="0.68"/>
+              <line x1="215" y1="123" x2="148" y2="76" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="148" cy="76" r="10" fill="#FFFFFF" fill-opacity="0.85"/>
+              <g transform="translate(238, 138) rotate(-145)">
+                <rect x="-12" y="-10" width="44" height="20" rx="6" fill="#1E293B"/>
+                <rect x="30" y="-4" width="38" height="8" fill="#CBD5E1"/>
+                <rect x="66" y="-6" width="8" height="12" rx="2" fill="#FACC15"/>
+              </g>
             </g>
           </svg>
         `;
@@ -390,7 +440,6 @@
         return `
           <article onclick="openPreviewModal('${proj.id}')" class="portal-card group cursor-pointer bg-white dark:bg-[#202522] border border-[#EAE5DC] dark:border-[#303633] hover:border-[#6B9E88] dark:hover:border-[#6B9E88] rounded-[28px] p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-[#333834]/5">
             <div>
-              <!-- 插畫預覽框與右上角直接開啟新分頁按鈕 -->
               <div class="relative w-full h-40 rounded-2xl overflow-hidden mb-4">
                 ${getIllustrationSVG(proj.theme)}
                 <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
@@ -400,12 +449,10 @@
                 </div>
               </div>
 
-              <!-- 標籤列 -->
               <div class="flex flex-wrap gap-1.5 mb-2.5">
                 ${tagsHTML}
               </div>
 
-              <!-- 標題與簡介 -->
               <h4 class="text-lg sm:text-xl font-black text-[#2A2F2B] dark:text-white group-hover:text-[#578B74] dark:group-hover:text-[#88BFA7] transition-colors mb-1.5">
                 ${escapeHTML(proj.title)}
               </h4>
@@ -414,7 +461,6 @@
               </p>
             </div>
 
-            <!-- 底部操作列 -->
             <div class="mt-5 pt-3.5 border-t border-[#F2EFE9] dark:border-[#2B312E] flex items-center justify-between">
               <span class="text-[11px] font-mono text-[#949D97] truncate max-w-[160px]">${escapeHTML(proj.url.replace(/^https?:\/\//, ''))}</span>
               <span class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#6B9E88]/12 dark:bg-[#6B9E88]/20 text-[#4E806A] dark:text-[#8EC7AE] group-hover:bg-[#6B9E88] group-hover:text-white text-xs font-black transition-colors">
@@ -426,7 +472,6 @@
         `;
       }).join('');
 
-      // 網格最後一張：不可點擊的「待開發」預留卡片
       const comingSoonCardHTML = `
         <div aria-disabled="true" class="min-h-[310px] rounded-[28px] border-2 border-dashed border-[#D8D2C7] dark:border-[#343B37] bg-white/45 dark:bg-[#1C201E]/45 p-6 flex flex-col items-center justify-center text-center gap-3 cursor-default select-none">
           <div class="w-14 h-14 rounded-2xl bg-[#F0EDE6] dark:bg-[#262C29] text-[#8E9791] dark:text-[#7E8781] flex items-center justify-center text-2xl">
@@ -484,7 +529,7 @@
       const iframe = document.getElementById('preview-iframe');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      iframe.src = 'about:blank'; // 卸載 iframe 釋放記憶體與音效
+      iframe.src = 'about:blank';
       document.body.style.overflow = '';
     }
 
@@ -510,14 +555,12 @@
       } catch (_) {}
     }
 
-    // 支援 ESC 鍵快速關閉預覽視窗
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePreviewModal();
       }
     });
 
-    // 初始化頁面
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
       initGreeting();
